@@ -2,7 +2,7 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState, type Keyboard
 import Markdown from 'react-markdown';
 import type { Workflow } from '../core';
 import { flattenSteps, usedStations } from '../stations';
-import { StepDiagram } from './StepDiagram';
+import { SceneView } from './SceneView';
 import styles from './LessonPlayer.module.css';
 
 export interface StepChangeInfo {
@@ -20,6 +20,8 @@ export interface LessonPlayerProps {
   stepDurationMs?: number;
   /** Start in presentation mode (autoplay, larger text, quiz answers revealed). */
   defaultPresentation?: boolean;
+  /** Initial view. Default '3d', which falls back to 2D when WebGL is unavailable. */
+  defaultView?: '2d' | '3d';
 }
 
 function Quiz({ quiz, reveal, resetKey }: { quiz: NonNullable<ReturnType<typeof flattenSteps>[number]['step']['quiz']>; reveal: boolean; resetKey: string }) {
@@ -43,7 +45,8 @@ function Quiz({ quiz, reveal, resetKey }: { quiz: NonNullable<ReturnType<typeof 
   );
 }
 
-export function LessonPlayer({ workflow, onStepChange, onComplete, stepDurationMs = 6000, defaultPresentation = false }: LessonPlayerProps) {
+export function LessonPlayer({ workflow, onStepChange, onComplete, stepDurationMs = 6000, defaultPresentation = false, defaultView = '3d' }: LessonPlayerProps) {
+  const [view, setView] = useState<'2d' | '3d'>(defaultView);
   const flat = useMemo(() => flattenSteps(workflow), [workflow]);
   const stations = useMemo(() => usedStations(workflow), [workflow]);
   const [pos, setPos] = useState({ key: '', idx: 0 });
@@ -116,7 +119,7 @@ export function LessonPlayer({ workflow, onStepChange, onComplete, stepDurationM
         {unverified ? <span className={styles.badge}>Placeholder, unverified</span> : null}
       </div>
 
-      <StepDiagram stations={stations} scene={current.step.scene} />
+      <SceneView stations={stations} scene={current.step.scene} view={view} />
 
       <div className={styles.body} aria-live="polite">
         <h3 className={styles.title}>{current.step.title}</h3>
@@ -147,6 +150,9 @@ export function LessonPlayer({ workflow, onStepChange, onComplete, stepDurationM
           }}
         >
           Presentation mode
+        </button>
+        <button type="button" onClick={() => setView((v) => (v === '3d' ? '2d' : '3d'))}>
+          {view === '3d' ? 'Show 2D view' : 'Show 3D view'}
         </button>
       </div>
     </div>
