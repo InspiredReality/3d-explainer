@@ -1,0 +1,17 @@
+{
+  "id": "demo-bank",
+  "name": "Demo Bank (fictional)",
+  "baselineVersion": 1,
+  "answers": {
+    "pciScope": true,
+    "ticketingTool": "servicenow",
+    "ownershipModel": "central",
+    "requiresChangeApproval": true,
+    "prioritizeInternetFacing": true,
+    "scannerTypes": ["infrastructure", "cloud"]
+  },
+  "changes": [
+    { "module": "ticketing", "op": "extend", "file": "customers/demo-bank/audit-evidence.md",
+      "baseVersion": 1, "why": "Auditors require evidence on each ticket" }
+  ]
+}

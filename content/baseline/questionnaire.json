@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "questions": [
+    { "id": "pciScope", "type": "boolean", "label": "Are any assets in PCI scope?", "default": false },
+    { "id": "ticketingTool", "type": "single", "label": "Which ticketing tool do you use?",
+      "options": ["jira", "servicenow"], "default": "jira" },
+    { "id": "ownershipModel", "type": "single", "label": "Who owns remediation?",
+      "options": ["central", "asset-owner"], "default": "central" },
+    { "id": "requiresChangeApproval", "type": "boolean", "label": "Do fixes need change approval?", "default": false },
+    { "id": "prioritizeInternetFacing", "type": "boolean", "label": "Prioritize internet-facing assets?", "default": false },
+    { "id": "scannerTypes", "type": "multi", "label": "What do you scan?",
+      "options": ["infrastructure", "cloud", "code"], "default": ["infrastructure"] }
+  ]
+}

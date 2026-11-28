@@ -1,0 +1,19 @@
+{
+  "id": "demo-saas",
+  "name": "Demo SaaS (fictional)",
+  "baselineVersion": 1,
+  "answers": {
+    "pciScope": false,
+    "ticketingTool": "jira",
+    "ownershipModel": "asset-owner",
+    "requiresChangeApproval": false,
+    "prioritizeInternetFacing": true,
+    "scannerTypes": ["cloud", "code"]
+  },
+  "changes": [
+    { "module": "remediation-sla", "op": "set", "vars": { "highDays": 21 },
+      "why": "Internal engineering policy" },
+    { "module": "prioritization", "op": "replace", "file": "customers/demo-saas/prioritization.md",
+      "baseVersion": 1, "why": "Uses its own triage process" }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "rules": [
+    { "id": "pci-sla", "when": { "pciScope": true }, "why": "Assets are in PCI scope",
+      "changes": [{ "module": "remediation-sla", "op": "set", "vars": { "criticalDays": 7 } }] },
+    { "id": "servicenow", "when": { "ticketingTool": "servicenow" }, "why": "Uses ServiceNow",
+      "changes": [
+        { "module": "ticketing", "op": "set", "vars": { "ticketTool": "ServiceNow" } },
+        { "module": "ticketing", "op": "extend", "file": "baseline/variants/servicenow.md" }
+      ] },
+    { "id": "asset-owner", "when": { "ownershipModel": "asset-owner" }, "why": "Asset owners remediate",
+      "changes": [{ "module": "ticketing", "op": "set", "vars": { "assignTo": "the asset owner" } }] },
+    { "id": "change-approval", "when": { "requiresChangeApproval": true }, "why": "Change approval required",
+      "changes": [{ "module": "ticketing", "op": "extend", "file": "baseline/variants/change-approval.md" }] },
+    { "id": "internet-facing", "when": { "prioritizeInternetFacing": true }, "why": "Internet-facing assets first",
+      "changes": [{ "module": "prioritization", "op": "extend", "file": "baseline/variants/internet-facing.md" }] },
+    { "id": "code-scanning", "when": { "scannerTypes": { "includes": "code" } }, "why": "Scans source code",
+      "changes": [{ "module": "scan-intake", "op": "extend", "file": "baseline/variants/code-scanning.md" }] }
+  ]
+}
