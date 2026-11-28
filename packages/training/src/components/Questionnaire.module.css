@@ -1,0 +1,5 @@
+.root { display: flex; flex-direction: column; gap: 10px; color: var(--training-fg, #1b2430); font: 15px/1.4 system-ui, sans-serif; }
+.question { margin: 0; padding: 8px 12px; border: 1px solid var(--training-border, #d5dae2); border-radius: 8px; }
+.question legend { font-weight: 600; padding: 0 4px; }
+.option { display: flex; align-items: center; gap: 8px; padding: 3px 0; cursor: pointer; }
+.root input:focus-visible { outline: 3px solid var(--training-focus, #ff9d00); outline-offset: 2px; }

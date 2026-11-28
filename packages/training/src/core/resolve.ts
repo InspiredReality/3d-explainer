@@ -7,7 +7,7 @@ import {
   type ModuleDoc,
   type Step,
 } from './parser';
-import type { Answer, Answers, Change, Questionnaire, Quiz, Rule, Scene, VarValue } from './schemas';
+import type { Answer, Answers, Change, QuestionnaireDefinition, Quiz, Rule, Scene, VarValue } from './schemas';
 
 export type LayerName = 'baseline' | 'rule' | 'customer';
 
@@ -108,7 +108,7 @@ function sameAnswer(a: Answer, b: Answer): boolean {
 }
 
 /** Check answers against the questionnaire and fill defaults. */
-export function normalizeAnswers(questionnaire: Questionnaire, answers: Answers): { answers: Answers; errors: Issue[] } {
+export function normalizeAnswers(questionnaire: QuestionnaireDefinition, answers: Answers): { answers: Answers; errors: Issue[] } {
   const errors: Issue[] = [];
   const out: Answers = {};
   const known = new Map(questionnaire.questions.map((q) => [q.id, q]));

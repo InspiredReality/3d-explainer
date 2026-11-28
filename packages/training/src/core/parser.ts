@@ -9,7 +9,7 @@ import {
   RulesFileSchema,
   type Manifest,
   type Profile,
-  type Questionnaire,
+  type QuestionnaireDefinition,
   type Quiz,
   type RulesFile,
   type Scene,
@@ -60,7 +60,7 @@ export type Doc = ModuleDoc | ExtensionDoc;
 
 export interface BaselineContent {
   manifest: Manifest;
-  questionnaire: Questionnaire;
+  questionnaire: QuestionnaireDefinition;
   rules: RulesFile;
   modules: Record<string, ModuleDoc>;
   docs: Record<string, Doc>;

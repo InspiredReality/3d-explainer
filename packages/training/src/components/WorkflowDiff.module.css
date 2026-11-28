@@ -1,0 +1,8 @@
+.root { display: flex; flex-direction: column; gap: 12px; color: var(--training-fg, #1b2430); font: 14px/1.4 system-ui, sans-serif; }
+.module { padding: 10px 12px; border: 1px solid var(--training-border, #d5dae2); border-radius: 8px; }
+.title { margin: 0 0 6px; font-size: 0.95rem; }
+.list { margin: 4px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+.old { text-decoration: line-through; color: var(--training-muted, #5b6675); }
+.why { display: block; font-size: 0.82rem; color: var(--training-muted, #5b6675); }
+.replaced { margin: 0; padding: 6px 8px; border-radius: 6px; background: #fff3d6; }
+.none { margin: 0; font: 14px system-ui, sans-serif; color: var(--training-muted, #5b6675); }
